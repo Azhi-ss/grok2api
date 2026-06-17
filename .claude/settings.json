@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PostToolUse": {
+      "matchers": ["**/*.py"],
+      "command": "cd /Users/azhi/tools/grok2api && uv run ruff check --fix {{EDIT_FILE}} && uv run ruff format {{EDIT_FILE}}",
+      "description": "Auto-fix and format Python files on edit",
+      "run": "always"
+    },
+    "PreToolUse": [
+      {
+        "matchers": [".env*"],
+        "block": true,
+        "description": "Block edits to .env files"
+      },
+      {
+        "matchers": ["pyproject.toml"],
+        "block": true,
+        "description": "Block edits to pyproject.toml"
+      },
+      {
+        "matchers": ["uv.lock"],
+        "block": true,
+        "description": "Block edits to uv.lock"
+      }
+    ]
+  },
+  "permissions": {
+    "allow": ["Bash(uv run ruff *)"]
+  }
+}
